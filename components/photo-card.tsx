@@ -51,92 +51,92 @@ export function PhotoCard({
 }: PhotoCardProps & { onPhotoClick?: (id: string) => void }) {
   const { currency } = useSearch();
 
-  console.log(src, "price");
-
-  // Convert price to selected currency
   const displayPrice = price ? convertPrice(price, "USD", currency) : undefined;
 
+  const handleAction = (event: React.MouseEvent) => {
+    event.stopPropagation();
+    // Use original src for download, not optimized URL
+    handlePhotoDownload({ id, src, alt, isPremium, price });
+  };
+
   return (
-    <div
-      className="group relative overflow-hidden rounded-lg bg-muted cursor-pointer"
-      onClick={() => onPhotoClick?.(id)}
-    >
-      <img
-        src={buildOptimizedUrl(src) || "/placeholder.svg"}
-        alt={alt}
-        className="w-full h-auto object-cover transition-transform duration-300 group-hover:scale-105"
-      />
+    <article className="group relative overflow-hidden rounded-2xl bg-muted has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring has-[:focus-visible]:ring-offset-2 has-[:focus-visible]:ring-offset-background">
+      <button
+        type="button"
+        onClick={() => onPhotoClick?.(id)}
+        aria-label={`View ${alt} by ${photographer.name}`}
+        className="block w-full focus:outline-none"
+      >
+        <img
+          src={buildOptimizedUrl(src) || "/placeholder.svg"}
+          alt={alt}
+          loading="lazy"
+          className="h-auto w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+        />
+      </button>
 
-      {/* Overlay */}
-      <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-300" />
-
-      {/* Top overlay with actions */}
-      <div className="absolute top-3 right-3 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+      <div className="absolute right-3 top-3 flex gap-2 opacity-0 transition-opacity duration-300 group-focus-within:opacity-100 group-hover:opacity-100">
         <Button
+          type="button"
           size="icon"
           variant="secondary"
-          className="h-8 w-8 bg-white/90 hover:bg-white"
+          aria-label={`Like ${alt}`}
+          className="h-9 w-9 rounded-full bg-background/90 text-foreground shadow-sm hover:bg-background"
         >
-          <Heart className="h-4 w-4 text-black" />
+          <Heart className="h-4 w-4" />
         </Button>
-        {price ? (
-          <Button
-            size="icon"
-            variant="secondary"
-            className="h-8 w-8 bg-white/90 hover:bg-white"
-            onClick={(e) => {
-              e.stopPropagation();
-              // Use original src for download, not optimized URL
-              handlePhotoDownload({ id, src: src, alt, isPremium, price });
-            }}
-          >
+        <Button
+          type="button"
+          size="icon"
+          variant="secondary"
+          aria-label={price ? `Buy ${alt}` : `Download ${alt}`}
+          className="h-9 w-9 rounded-full bg-background/90 text-foreground shadow-sm hover:bg-background"
+          onClick={handleAction}
+        >
+          {price ? (
             <span className="text-xs font-bold">
               {currency === "UGX" ? "UGX" : "$"}
             </span>
-          </Button>
-        ) : (
-          <Button
-            size="icon"
-            variant="secondary"
-            className="h-8 w-8 bg-white/90 hover:bg-white"
-            onClick={(e) => {
-              e.stopPropagation();
-              // Use original src for download, not optimized URL
-              handlePhotoDownload({ id, src: src, alt, isPremium, price });
-            }}
-          >
-            <Download className="h-4 w-4 text-black" />
-          </Button>
-        )}
+          ) : (
+            <Download className="h-4 w-4" />
+          )}
+        </Button>
       </div>
 
-      {/* Bottom overlay with photographer info */}
-      <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-        <div className="flex items-center justify-between text-white">
-          <div className="flex items-center gap-2">
-            <Avatar className="h-6 w-6">
-              <AvatarImage src={photographer.avatar || "/placeholder.svg"} />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col gap-2 bg-gradient-to-t from-media/80 via-media/30 to-transparent p-4 pt-12 text-media-foreground opacity-0 transition-opacity duration-300 group-focus-within:opacity-100 group-hover:opacity-100">
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex min-w-0 items-center gap-2">
+            <Avatar className="h-7 w-7 shrink-0">
+              <AvatarImage
+                src={photographer.avatar || "/placeholder.svg"}
+                alt=""
+              />
               <AvatarFallback className="text-xs">
-                {photographer}
+                {photographer.name.charAt(0)}
               </AvatarFallback>
             </Avatar>
-            <span className="text-sm font-medium">{photographer}</span>
-          </div>
-          <div className="flex items-center gap-3 text-xs">
-            {isPremium && displayPrice && (
-              <span className="bg-yellow-500 text-black px-2 py-1 rounded text-xs font-bold">
-                {formatPrice(displayPrice, currency)}
-              </span>
-            )}
-            <span className="flex items-center gap-1">
-              <Heart className="h-3 w-3" />
-              {likes}
-            </span>
-            <span className="flex items-center gap-1">
-              <Download className="h-3 w-3" />
-              {downloads}
+            <span className="truncate text-sm font-medium">
+              {photographer.name}
             </span>
           </div>
+          {isPremium && displayPrice && (
+            <span className="shrink-0 rounded-full bg-primary px-2.5 py-1 text-xs font-bold text-primary-foreground">
+              {formatPrice(displayPrice, currency)}
+            </span>
+          )}
+        </div>
+
+        <div className="flex items-center gap-3 text-xs">
+          <span className="flex items-center gap-1">
+            <Heart className="h-3 w-3" aria-hidden="true" />
+            {likes}
+            <span className="sr-only">likes</span>
+          </span>
+          <span className="flex items-center gap-1">
+            <Download className="h-3 w-3" aria-hidden="true" />
+            {downloads}
+            <span className="sr-only">downloads</span>
+          </span>
         </div>
 
         {/* {tags.length > 0 && (
@@ -153,6 +153,6 @@ export function PhotoCard({
           </div>
         )} */}
       </div>
-    </div>
+    </article>
   );
 }
