@@ -36,14 +36,12 @@ export function MasonryGrid({ photos, isLoading }: MasonryGridProps) {
     router.push(`/photo/${photoId}`);
   };
 
-  console.log(photos, "photos trty");
-
   if (isLoading) {
     return (
-      <div role="status">
+      <div role="status" className="flex justify-center py-16">
         <svg
           aria-hidden="true"
-          className="w-8 h-8 text-gray-200 animate-spin dark:text-gray-600 fill-blue-600"
+          className="h-8 w-8 animate-spin text-muted fill-primary"
           viewBox="0 0 100 101"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
@@ -64,7 +62,7 @@ export function MasonryGrid({ photos, isLoading }: MasonryGridProps) {
 
   return (
     <ResponsiveMasonry columnsCountBreakPoints={{ 350: 1, 750: 2, 900: 3 }}>
-      <Masonry gutter="16px">
+      <Masonry gutter="20px">
         {photos.map((photo) => (
           <div key={photo.id}>
             <PhotoCard {...photo} onPhotoClick={handlePhotoClick} />

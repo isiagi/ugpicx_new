@@ -401,9 +401,9 @@ export function SubmitPhotoForm({
 
       {/* Submit Status Alerts */}
       {submitStatus === "success" && (
-        <Alert className="mb-6 border-green-200 bg-green-50">
-          <CheckCircle className="h-4 w-4 text-green-600" />
-          <AlertDescription className="text-green-800">
+        <Alert className="mb-6 border-border bg-muted">
+<CheckCircle className="h-4 w-4 text-foreground" />
+              <AlertDescription className="text-foreground">
             Photo submitted successfully! It will be reviewed and published
             soon.
           </AlertDescription>
@@ -423,7 +423,7 @@ export function SubmitPhotoForm({
       <Card className="mb-8">
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <CheckCircle className="h-5 w-5 text-green-500" />
+            <CheckCircle className="h-5 w-5 text-foreground" />
             Upload Guidelines
           </CardTitle>
         </CardHeader>
