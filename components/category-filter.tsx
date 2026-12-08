@@ -29,10 +29,10 @@ export function CategoryFilter() {
             href={`/category/${category.toLowerCase()}`}
             aria-current={isActive ? "page" : undefined}
             className={cn(
-              "whitespace-nowrap rounded-full border px-4 py-2 text-sm font-medium transition-colors",
+              "whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium transition-colors",
               isActive
-                ? "border-primary bg-primary text-primary-foreground"
-                : "border-border bg-card text-foreground hover:border-primary hover:text-primary"
+                ? "bg-foreground text-background"
+                : "text-muted-foreground hover:bg-muted hover:text-foreground"
             )}
           >
             {category}
